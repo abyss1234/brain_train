@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brain Trainer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__title">Brain Trainer</div>
+      <div class="brand__sub">Simple, scalable mini-games</div>
+    </div>
+
+    <div class="controls">
+      <!-- Expandable "Choose game" (future-proof) -->
+      <details class="chooser">
+        <summary>Choose game</summary>
+        <div class="chooser__content">
+          <label class="field">
+            <span class="field__label">Game</span>
+            <select id="gameSelect" class="field__input">
+              <option value="schulte" selected>Schulte Grid</option>
+              <option value="coming-soon" disabled>Coming soon…</option>
+            </select>
+          </label>
+
+          <p class="hint">
+            More games can be added later; this UI scales without redesign.
+          </p>
+        </div>
+      </details>
+
+      <label class="field">
+        <span class="field__label">Grid size</span>
+        <select id="sizeSelect" class="field__input">
+          <option value="4">4 × 4</option>
+          <option value="5" selected>5 × 5</option>
+          <option value="6">6 × 6</option>
+          <option value="7">7 × 7</option>
+          <option value="8">8 × 8</option>
+        </select>
+      </label>
+
+      <button id="newRoundBtn" class="btn" type="button">New round</button>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat__label">Time</div>
+          <div id="timeValue" class="stat__value">0.000</div>
+        </div>
+        <div class="stat">
+          <div class="stat__label">Next</div>
+          <div id="nextValue" class="stat__value">1</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="boardWrap" aria-label="Schulte board area">
+      <div id="grid" class="grid" aria-label="Schulte grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Tap <strong>1</strong> to start the timer. Find numbers in order. (Correct taps show no visual effect by design.)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

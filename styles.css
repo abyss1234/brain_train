@@ -1,0 +1,242 @@
+/* ---------- Base ---------- */
+:root{
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+  /* Number colors (as requested) */
+  --c-black: #111111;
+  --c-red:   #d32f2f;
+  --c-yellow:#f9a825;
+  --c-blue:  #1976d2;
+  --c-purple:#7b1fa2;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+}
+
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: var(--bg);
+
+  /* Important: prevent the page from scrolling. The game scales instead. */
+  overflow: hidden;
+
+  /* Layout: header + main + footer */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+}
+
+.brand__title{
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.brand__sub{
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.controls{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.field{
+  display: grid;
+  gap: 4px;
+}
+
+.field__label{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field__input{
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 8px 10px;
+  min-width: 110px;
+  outline: none;
+}
+
+.field__input:focus{
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+  border-color: rgba(25, 118, 210, 0.5);
+}
+
+.btn{
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.btn:hover{
+  filter: brightness(0.98);
+}
+
+.stats{
+  display: flex;
+  gap: 10px;
+}
+
+.stat{
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+  min-width: 92px;
+  box-shadow: var(--shadow);
+}
+
+.stat__label{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stat__value{
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* ---------- Expandable chooser ---------- */
+.chooser{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  overflow: clip;
+}
+
+.chooser > summary{
+  cursor: pointer;
+  list-style: none;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+
+.chooser > summary::-webkit-details-marker{
+  display: none;
+}
+
+.chooser__content{
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+}
+
+.hint{
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* ---------- Stage / Board ---------- */
+.stage{
+  /* Take all remaining space between header and footer */
+  flex: 1;
+  min-height: 0; /* crucial for children to respect available height */
+  display: flex;
+  padding: 12px 16px;
+}
+
+.boardWrap{
+  /* Center board and guarantee it fits without scrolling */
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+/*
+  The board is a square that NEVER exceeds the available space:
+  - 92vmin: uses the smaller of viewport width/height
+  - 100%: capped by the stage area (which already excludes header/footer)
+*/
+.grid{
+  width: min(92vmin, 100%);
+  height: min(92vmin, 100%);
+  max-width: 100%;
+  max-height: 100%;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden; /* no overflow, no scroll, no gaps */
+  display: grid;
+  gap: 0; /* no cell spacing */
+
+  /* set from JS: --grid-size */
+  grid-template-columns: repeat(var(--grid-size, 5), 1fr);
+  grid-template-rows: repeat(var(--grid-size, 5), 1fr);
+}
+
+/* Cells: buttons with no spacing */
+.cell{
+  appearance: none;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+
+  /* Make text scale with viewport but stay readable for 8x8 */
+  font-weight: 800;
+  font-size: clamp(10px, 2.4vmin, 28px);
+  line-height: 1;
+
+  /* subtle divider lines without "spacing" */
+  box-shadow:
+    inset 0 0 0 0.5px rgba(15, 23, 42, 0.08);
+}
+
+/* Reduce highlight/flash on tap (keeps UX calm) */
+.cell:focus{
+  outline: none;
+}
+.cell:active{
+  transform: none;
+}
+
+/* Color classes (evenly distributed in JS) */
+.c-black { color: var(--c-black); }
+.c-red   { color: var(--c-red); }
+.c-yellow{ color: var(--c-yellow); }
+.c-blue  { color: var(--c-blue); }
+.c-purple{ color: var(--c-purple); }
+
+/* ---------- Footer ---------- */
+.footer{
+  padding: 10px 16px 14px;
+  font-size: 12px;
+  color: var(--muted);
+}
