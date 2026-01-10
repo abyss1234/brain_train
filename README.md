@@ -1,4 +1,4 @@
-# Brain Trainer v2
+# Brain Trainer
 
 A simple web-based brain training application featuring the Schulte Grid game.
 
